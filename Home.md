@@ -1,8 +1,11 @@
 Welcome to the emacs-calfw wiki!
 
-Below is a list of answers to common questions:
+## Configurations
 
-* Add week number to calendar title:
+## Customizations
+Below is a list of answers to common questions/cutomizations in `calfw`:
+
+### Add week number to calendar title:
 
 As suggested in [#137](https://github.com/kiwanami/emacs-calfw/issues/137
 
