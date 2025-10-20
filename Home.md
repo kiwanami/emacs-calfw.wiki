@@ -7,7 +7,7 @@ Below is a list of answers to common questions/cutomizations in `calfw`:
 
 ### Add week number to calendar title:
 
-As suggested in [#137](https://github.com/kiwanami/emacs-calfw/issues/137
+As suggested in [#137](https://github.com/kiwanami/emacs-calfw/issues/137)
 
 ```lisp
 (advice-add
