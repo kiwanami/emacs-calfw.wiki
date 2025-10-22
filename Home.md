@@ -26,7 +26,7 @@ As suggested in [#137](https://github.com/kiwanami/emacs-calfw/issues/137)
 
 The default ellipses in Emacs is a single unicode character `…`, when it can be displayed. In true monospaced fonts, this would occupy a single character width and the calfw grid should still be aligned. However, in some fonts the width of this character might be different. In such cases, you may want to change the ellipses to ASCII characters. Using for example:
 
-```
+```lisp
 (setq truncate-string-ellipsis "...")
 ```
 
@@ -37,7 +37,7 @@ which would change string truncation in all of Emacs. You may also change it loc
 
 When `text-scale-mode` is enabled and the text scale changes, you have to refresh the `calfw` to re-render the grid. This can be done automatically with some advicing
 
-```
+```lisp
 ;; The following creates a custom hook to be called when the text scale changes
 (defvar my/text-scale-change-hook nil
   "Hook to be called when a text scale changes.
