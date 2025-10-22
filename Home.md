@@ -33,5 +33,27 @@ The default ellipses in Emacs is a single unicode character `…`, when it can b
 which would change string truncation in all of Emacs. You may also change it locally in the calendar buffer (using `setq-local` inside `calfw-calendar-mode-hook`).
 
 
+### Automatically refresh buffer on text scaling
+
+When `text-scale-mode` is enabled and the text scale changes, you have to refresh the `calfw` to re-render the grid. This can be done automatically with some advicing
+
+```
+;; The following creates a custom hook to be called when the text scale changes
+(defvar my/text-scale-change-hook nil
+  "Hook to be called when a text scale changes.
+Requires advising `text-scale-increase'. ")
+
+(defun my/text-scale-increase@after@call-hook (&rest _)
+  "Advise after `text-scale-increase' to run `my/text-scale-change-hook'."
+  (run-hooks 'my/text-scale-change-hook))
+(advice-add #'text-scale-increase :after #'my/text-scale-increase@after@call-hook)
+
+;; This config uses the previous hook to update the calfw view.
+(add-hook 'my/text-scale-change-hook 'calfw-refresh-calendar-buffer nil t)
+(add-hook 'calfw-calendar-mode-hook
+          (lambda ()
+            (add-hook 'my/text-scale-change-hook 'calfw-refresh-calendar-buffer nil t)))
+```
+
 
 
