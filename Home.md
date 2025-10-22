@@ -49,7 +49,6 @@ Requires advising `text-scale-increase'. ")
 (advice-add #'text-scale-increase :after #'my/text-scale-increase@after@call-hook)
 
 ;; This config uses the previous hook to update the calfw view.
-(add-hook 'my/text-scale-change-hook 'calfw-refresh-calendar-buffer nil t)
 (add-hook 'calfw-calendar-mode-hook
           (lambda ()
             (add-hook 'my/text-scale-change-hook 'calfw-refresh-calendar-buffer nil t)))
