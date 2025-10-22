@@ -22,7 +22,7 @@ As suggested in [#137](https://github.com/kiwanami/emacs-calfw/issues/137)
               begin-date))))))
 ```
 
-### Ellipses mis-align grid
+### Ellipsis mis-align grid
 
 The default ellipses in Emacs is a single unicode character `…`, when it can be displayed. In true monospaced fonts, this would occupy a single character width and the calfw grid should still be aligned. However, in some fonts the width of this character might be different. In such cases, you may want to change the ellipses to ASCII characters. Using for example:
 
