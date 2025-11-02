@@ -1,0 +1,1 @@
+Here you will find various ways to configure `calfw`
