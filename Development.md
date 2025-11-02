@@ -1,0 +1,1 @@
+Here you will find specific information about the internals of `calfw`
